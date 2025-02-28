@@ -16,17 +16,43 @@ export class FormularioComponent {
   colorSelector = 'bg-success';
   descripcion = '';
   valor = 0;
+  operacionElegida:String = 'ingresoOperacion';
 
-  @Output() enviarFormulario = new EventEmitter<Formulario>();
+  // @Output() enviarFormularioIngresos = new EventEmitter<Formulario>();
+  // @Output() enviarFormularioEgresos = new EventEmitter<Formulario>();
 
+  constructor(private ingresosService:IngresosService, private egresosService:EgresosService){
 
-  enviarValores(event: Event):void{
-    
   }
 
-  cambiarColor(event: Event) {
-    if ((event.target as HTMLInputElement).value == 'ingresoOperacion') {
+  enviarValores():void{
+    
+    if(this.descripcion !== '' && this.valor > 0){
+    
+      if (this.operacionElegida == 'ingresoOperacion') {
+        this.ingresosService.agregaIngreso(new Formulario(this.descripcion,this.valor));
+      }
+      else
+      {
+        this.egresosService.agregaEgreso(new Formulario(this.descripcion,this.valor));
+      }
+  
+      this.descripcion = '';
+      this.valor = 0;
+
+    }
+    else{
+      console.log("Existen valores inválidos en el formulario");
+    }
+  }
+
+  cambiarColor(operacion:String) {
+    
+    this.operacionElegida = operacion;
+
+    if (operacion == 'ingresoOperacion') {
       this.colorSelector = 'bg-success';
+
     } else {
       this.colorSelector = 'bg-danger';
     }
