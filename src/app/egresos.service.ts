@@ -1,18 +1,30 @@
 import { EventEmitter, Injectable } from '@angular/core';
 import { Formulario } from './formulario.model';
+import { IngresosService } from './ingresos.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EgresosService {
 
+  constructor(private ingresosService:IngresosService){
+
+  }
+  
+  totalIngresos:number = 0;
   totalEgresosEmitter = new EventEmitter<number>();
   
-  private egresos:Formulario[] = [new Formulario('Renta Depto.',900),
-      new Formulario('Ropa', 200)
+  private egresos:Formulario[] = [new Formulario('Renta Depto.',900,null),
+      new Formulario('Ropa', 200,null)
     ];
   
   public dameEgresos(){
+    this.totalIngresos = this.ingresosService.dameTotalIngresos();
+    
+    this.egresos.forEach(egreso => {
+      egreso.percent = (egreso.valor / this.totalIngresos)
+    });
+
     return this.egresos;
   }
 

@@ -11,7 +11,7 @@
         <div class="text-uppercase">EGRESOS</div>
         <div class="text-danger h5">
           {{totalEgresos | currency:"USD"}}
-          <span class="badge bg-success ms-2">0%</span>
+          <span class="badge bg-success ms-2">{{porcentajeEgresos | percent}}</span>
         </div>
       </div>
     </div>

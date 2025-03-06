@@ -30,13 +30,14 @@ export class FormularioComponent {
     if(this.descripcion !== '' && this.valor > 0){
     
       if (this.operacionElegida == 'ingresoOperacion') {
-        this.ingresosService.agregaIngreso(new Formulario(this.descripcion,this.valor));
+        this.ingresosService.agregaIngreso(new Formulario(this.descripcion,this.valor,null));
       }
       else
       {
-        this.egresosService.agregaEgreso(new Formulario(this.descripcion,this.valor));
+        this.egresosService.agregaEgreso(new Formulario(this.descripcion,this.valor,null));
       }
   
+      this.egresosService.dameEgresos();
       this.descripcion = '';
       this.valor = 0;
 

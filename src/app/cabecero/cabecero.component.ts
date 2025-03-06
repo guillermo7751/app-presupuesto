@@ -13,20 +13,40 @@ import { CommonModule } from '@angular/common';
 export class CabeceroComponent {
   totalIngresos:number = 0;
   totalEgresos:number = 0;
+  porcentajeEgresos:number = 0;
 
   constructor(private ingresosService:IngresosService, private egresosService:EgresosService){
     this.ingresosService.totalIngresosEmitter.subscribe(
-      (totIngresos) => (this.totalIngresos = totIngresos)
+      (totIngresos) => this.asignarIngresos(totIngresos)
+
     );
 
     this.egresosService.totalEgresosEmitter.subscribe(
-      (totalEgresos) => (this.totalEgresos = totalEgresos)
+      (totalEgresos) => this.asignarEgresos(totalEgresos)
     );
   }
 
   ngOnInit(){
     this.totalIngresos = this.ingresosService.dameTotalIngresos();
     this.totalEgresos = this.egresosService.dameTotalEgresos();
+    this.asignarPorcentajeEgresos();
+  }
+
+  asignarIngresos(totIngresos:number){
+    this.totalIngresos = totIngresos;
+
+    this.asignarPorcentajeEgresos();
+  }
+
+  asignarEgresos(totalEgresos:number){
+    this.totalEgresos = totalEgresos;
+
+    this.asignarPorcentajeEgresos();
+
+  }  
+
+  asignarPorcentajeEgresos(){
+    this.porcentajeEgresos = ((this.totalEgresos) / this.totalIngresos);
   }
 
 }

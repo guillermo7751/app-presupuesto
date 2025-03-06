@@ -8,8 +8,8 @@ export class IngresosService {
 
   totalIngresosEmitter = new EventEmitter<number>();
 
-  private ingresos:Formulario[] = [new Formulario('Salario',4000),
-    new Formulario('Venta Coche', 500)
+  private ingresos:Formulario[] = [new Formulario('Salario',4000,null),
+    new Formulario('Venta Coche', 500,null)
   ];
 
   public dameIngresos(){
