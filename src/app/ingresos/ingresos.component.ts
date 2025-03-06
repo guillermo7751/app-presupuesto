@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Formulario } from '../formulario.model';
 import { IngresosService } from '../ingresos.service';
+import { EgresosService } from '../egresos.service';
 
 @Component({
   selector: 'app-ingresos',
@@ -12,7 +13,7 @@ import { IngresosService } from '../ingresos.service';
 })
 export class IngresosComponent {
   
-  constructor(private ingresosService:IngresosService){
+  constructor(private ingresosService:IngresosService, private egresosService:EgresosService){
 
   }
 
@@ -24,5 +25,6 @@ export class IngresosComponent {
 
   removerElemento(idx:number){
     this.ingresosService.removerElemento(idx);
+    this.egresosService.dameEgresos();
   }
 }
